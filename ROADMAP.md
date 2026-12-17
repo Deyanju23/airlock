@@ -1,6 +1,6 @@
 # ROADMAP: Airlock
 
-Last updated: 2026-12-17 09:25Z (pin build_site and bypass_probe boundary behaviours)
+Last updated: 2026-12-17 00:00Z (pin roadmap_progress boundary behaviours)
 
 Roadmap version: 1
 
@@ -43,7 +43,7 @@ The repository is 100% ready when every task in Phases 0 to 8 is done and every 
 | 6 | Stellar detectors | 0 | 5 | 0% |
 | 7 | Hardening and edge cases | 4 | 13 | 31% |
 | 8 | Release v0.2.0 and community | 2 | 6 | 33% |
-| 9 (backlog) | Backlog | 106 | 119 | 89% |
+| 9 (backlog) | Backlog | 110 | 123 | 89% |
 | **Phases 0 to 8** | **Readiness total** | **46** | **95** | **48%** |
 | Gates | G1 to G10 | 0 | 10 | 0% |
 <!-- PROGRESS:END -->
@@ -397,6 +397,11 @@ families.
 - [x] **9.118** Pin `install_script` boundary behaviour in `tests/unit/test_bypass_probe_install_script_boundary.py`: copy and commit, plus overwrite of an existing copy (#178).
 - [x] **9.119** Pin `commit` boundary behaviour in `tests/unit/test_bypass_probe_commit_boundary.py`: staged commit and refusal when there is nothing to commit (#179).
 
+- [x] **9.120** Pin `Count.row` boundary behaviour in `tests/unit/test_roadmap_progress_row.py`: 0% and 100% boundaries plus a representative partial row (#193).
+- [x] **9.121** Pin `_title` boundary behaviour in `tests/unit/test_roadmap_progress_title.py`: parenthetical suffix stripped, plain and leading-parenthetical names kept (#196).
+- [x] **9.122** Pin `counts` boundary behaviour in `tests/unit/test_roadmap_progress_counts.py`: minimal checklist, backlog excluded from readiness, gates counted and missing-phase refusal (#197).
+- [x] **9.123** Pin `render` boundary behaviour in `tests/unit/test_roadmap_progress_render.py`: backlog after phases, gates last and empty row list (#198).
+
 ## 6. Dependency map (critical path)
 
 `0.4, 0.5 -> 1.1 -> 1.4 -> 2.1 -> 2.2, 2.4, 2.5, 2.7 -> 3.1, 3.4, 3.6 -> 3.9, 3.10 -> 4.1 -> 4.3 -> 4.4 -> 4.5 -> 5.5`
@@ -440,6 +445,7 @@ Newest first. One row per merged change.
 
 | Date (UTC) | Change | Tasks |
 |---|---|---|
+| 2026-12-17 00:00 | Close #193, #196, #197 and #198: add focused boundary tests for `Count.row`, `_title`, `counts` and `render` in `scripts/roadmap_progress.py`. | 9.120, 9.121, 9.122, 9.123 |
 | 2026-12-17 09:25 | Close #165, #166, #178 and #179: add focused boundary tests for `render_telemetry`, `render_json`, `install_script` and `commit`. | 9.116, 9.117, 9.118, 9.119 |
 | 2026-12-17 09:17 | Close #169, #170, #180 and #181: add focused boundary tests for `build_site.main`, `bypass_probe._join`, `bypass_probe.scan` and `bypass_probe.still_parses`. | 9.112, 9.113, 9.114, 9.115 |
 | 2026-12-17 09:11 | Close #177, #182, #194 and #195: add focused boundary tests for `bypass_probe.build`, `bypass_probe.main`, `roadmap_progress._percent` and `roadmap_progress._tally`. | 9.108, 9.109, 9.110, 9.111 |
