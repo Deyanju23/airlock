@@ -1,6 +1,6 @@
 # ROADMAP: Airlock
 
-Last updated: 2026-12-17 09:17Z (pin build_site and bypass_probe boundary behaviours)
+Last updated: 2026-12-17 09:25Z (pin build_site and bypass_probe boundary behaviours)
 
 Roadmap version: 1
 
@@ -43,7 +43,7 @@ The repository is 100% ready when every task in Phases 0 to 8 is done and every 
 | 6 | Stellar detectors | 0 | 5 | 0% |
 | 7 | Hardening and edge cases | 4 | 13 | 31% |
 | 8 | Release v0.2.0 and community | 2 | 6 | 33% |
-| 9 (backlog) | Backlog | 102 | 115 | 89% |
+| 9 (backlog) | Backlog | 106 | 119 | 89% |
 | **Phases 0 to 8** | **Readiness total** | **46** | **95** | **48%** |
 | Gates | G1 to G10 | 0 | 10 | 0% |
 <!-- PROGRESS:END -->
@@ -392,6 +392,11 @@ families.
 - [x] **9.114** Pin `bypass_probe.scan` boundary behaviour in `tests/unit/test_bypass_probe_scan_boundary.py`: nonzero exit with combined output and clean zero exit with output (#180).
 - [x] **9.115** Pin `bypass_probe.still_parses` boundary behaviour in `tests/unit/test_bypass_probe_still_parses_boundary.py`: unavailable node, accepted parse and rejected parse (#181).
 
+- [x] **9.116** Pin `render_telemetry` boundary behaviour in `tests/unit/test_build_site_render_telemetry_boundary.py`: empty rule set and a representative mixed set (#165).
+- [x] **9.117** Pin `render_json` boundary behaviour in `tests/unit/test_build_site_render_json_boundary.py`: empty rule set and a representative rule with every column (#166).
+- [x] **9.118** Pin `install_script` boundary behaviour in `tests/unit/test_bypass_probe_install_script_boundary.py`: copy and commit, plus overwrite of an existing copy (#178).
+- [x] **9.119** Pin `commit` boundary behaviour in `tests/unit/test_bypass_probe_commit_boundary.py`: staged commit and refusal when there is nothing to commit (#179).
+
 ## 6. Dependency map (critical path)
 
 `0.4, 0.5 -> 1.1 -> 1.4 -> 2.1 -> 2.2, 2.4, 2.5, 2.7 -> 3.1, 3.4, 3.6 -> 3.9, 3.10 -> 4.1 -> 4.3 -> 4.4 -> 4.5 -> 5.5`
@@ -435,6 +440,7 @@ Newest first. One row per merged change.
 
 | Date (UTC) | Change | Tasks |
 |---|---|---|
+| 2026-12-17 09:25 | Close #165, #166, #178 and #179: add focused boundary tests for `render_telemetry`, `render_json`, `install_script` and `commit`. | 9.116, 9.117, 9.118, 9.119 |
 | 2026-12-17 09:17 | Close #169, #170, #180 and #181: add focused boundary tests for `build_site.main`, `bypass_probe._join`, `bypass_probe.scan` and `bypass_probe.still_parses`. | 9.112, 9.113, 9.114, 9.115 |
 | 2026-12-17 09:11 | Close #177, #182, #194 and #195: add focused boundary tests for `bypass_probe.build`, `bypass_probe.main`, `roadmap_progress._percent` and `roadmap_progress._tally`. | 9.108, 9.109, 9.110, 9.111 |
 | 2026-12-16 19:28 | Close #226, #219, #217 and #215: add focused boundary tests for `_add_flags`, `rules_root`, `sync_readme.main` and `sync_prose`. | 9.104, 9.105, 9.106, 9.107 |
